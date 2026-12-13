@@ -14,4 +14,11 @@
 	<natures>
 		<nature>org.eclipse.jdt.core.javanature</nature>
 	</natures>
+	<linkedResources>
+		<link>
+			<name>resources</name>
+			<type>2</type>
+			<location>C:/Users/reg57/source/repos/Language_Test_Bot/Language_Test_Bot/resources</location>
+		</link>
+	</linkedResources>
 </projectDescription>
