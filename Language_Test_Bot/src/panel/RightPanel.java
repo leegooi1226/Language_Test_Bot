@@ -54,6 +54,23 @@ public class RightPanel extends JPanel {
             JToggleButton directionButton =new JToggleButton("顯示語言 -> 回答語言");
             directionPanel.add(directionButton, BorderLayout.CENTER);
             directionButton.setFont(new Font("DFKai-SB", Font.BOLD, 20));
+        //questionCount
+			JPanel questionCountPanel = new JPanel();
+			questionCountPanel.setLayout(new BorderLayout());
+			questionCountPanel.setPreferredSize(new Dimension(250, 50));
+			optionPanel.add(questionCountPanel, BorderLayout.CENTER);
+
+			JLabel questionCountTitle=new JLabel("請輸入答題題數",SwingConstants.LEFT);
+			questionCountPanel.add(questionCountTitle, BorderLayout.NORTH);
+			questionCountTitle.setPreferredSize(new Dimension(250, 25));
+			questionCountTitle.setFont(new Font("DFKai-SB", Font.BOLD, 20));
+
+            JTextField questionCountField = new JTextField();
+            questionCountPanel.add(questionCountField, BorderLayout.CENTER);
+            questionCountField.setPreferredSize(new Dimension(250, 25));
+            questionCountField.setFont(new Font("DFKai-SB", Font.BOLD, 20));
+
+
         //set a changer button
             directionButton.addActionListener(e -> {
                 if (directionButton.isSelected()) {
