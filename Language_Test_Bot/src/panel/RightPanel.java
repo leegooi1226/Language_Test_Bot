@@ -42,19 +42,26 @@ public class RightPanel extends JPanel {
 			CountscoreLabel.setBorder(BorderFactory.createCompoundBorder(line, padding));
 		//option bar
 			JPanel directionPanel = new JPanel();
+			directionPanel.setLayout(new BorderLayout());
+			directionPanel.setPreferredSize(new Dimension(250, 100));
+
 			optionPanel.add(directionPanel, BorderLayout.NORTH);
-			JLabel directiontTitle=new JLabel("出題顯示語言",SwingConstants.LEFT);
 		//direction Title
-			directionPanel.add(directiontTitle, BorderLayout.NORTH);
-			directiontTitle.setPreferredSize(new Dimension(250, 100));
+			JLabel directiontTitle=new JLabel("出題語言",SwingConstants.LEFT);
+			directionPanel.add(directiontTitle,BorderLayout.NORTH);
 			directiontTitle.setFont(new Font("DFKai-SB", Font.BOLD, 20));
 		//direction ComboBox
-            String[] options = {"想學語言","中文"};
-			JComboBox directiontComboBox =new JComboBox<>(options);
-			directionPanel.add(directiontComboBox, BorderLayout.CENTER);
-			JComboBox.setEditable(false);
-			directiontComboBox.setPreferredSize(new Dimension(250, 100));
-			directiontComboBox.setFont(new Font("DFKai-SB", Font.BOLD, 20));
+            JToggleButton directionButton =new JToggleButton("顯示語言 -> 回答語言");
+            directionPanel.add(directionButton, BorderLayout.CENTER);
+            directionButton.setFont(new Font("DFKai-SB", Font.BOLD, 20));
+        //set a changer button
+            directionButton.addActionListener(e -> {
+                if (directionButton.isSelected()) {
+                    directionButton.setText("顯示語言 <- 回答語言");
+                } else {
+                    directionButton.setText("顯示語言 -> 回答語言");
+                }
+            });
 
 			
 			
