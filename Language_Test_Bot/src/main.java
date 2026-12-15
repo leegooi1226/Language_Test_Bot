@@ -1,21 +1,20 @@
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import java.util.ArrayList;
 import java.awt.*;
 import java.io.*;
 import panel.*;
-import model.Word;
 
 
 // Class of frame
 class mainframe extends JFrame {
 	private LeftPanel leftPanel;
 	private CenterPanel centerPanel;
+	private RightPanel rightPanel;
     private JPanel contentPane;
 
     mainframe() {
 
-        // Set a frame
+    // Set a frame
         contentPane = new JPanel();
 
         setTitle("LTB");
@@ -23,21 +22,22 @@ class mainframe extends JFrame {
         setBounds(100, 100, 1400, 800);
         setContentPane(contentPane);
         contentPane.setLayout(new BorderLayout());
-     // Set a panel
+    // Set a panel
         leftPanel = new LeftPanel();
         centerPanel = new CenterPanel();
-        
-        JPanel rightPanel = new JPanel();
+        rightPanel = new RightPanel();
+
+        leftPanel.setWordListListener(
+        	    words -> centerPanel.setWordList(words)
+        	);
 
         contentPane.add(leftPanel, BorderLayout.WEST);
         contentPane.add(centerPanel, BorderLayout.CENTER);
         contentPane.add(rightPanel, BorderLayout.EAST);
-
         
-        rightPanel.setBackground(new Color(0, 176, 184));
-        rightPanel.setPreferredSize(new Dimension(250, 800));
+    //sent word to center
         
-        // Set visible
+    // Set visible
         setVisible(true);
 
     }

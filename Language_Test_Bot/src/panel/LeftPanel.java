@@ -6,6 +6,7 @@ import java.io.*;
 import java.util.ArrayList;
 import manager.CSVManager;
 import model.Word;
+import java.util.function.Consumer;
 
 
 // Class of left panel
@@ -14,9 +15,12 @@ public class LeftPanel extends JPanel {
 	private ArrayList<Word> wordList = new ArrayList<>();
 	private ArrayList<ArrayList<Word>> fileWordLists = new ArrayList<>();
 	private ArrayList<File> loadedFiles = new ArrayList<>();
-
+	private Consumer<ArrayList<Word>> wordListListener;
 	// Store current selected words
 	private ArrayList<Word> currentWordList = new ArrayList<>();
+	public void setWordListListener(Consumer<ArrayList<Word>> listener) {
+	    this.wordListListener = listener;
+	}
     public LeftPanel() {
     	// Set a CSV manager
     	CSVManager csvManager = new CSVManager();
@@ -37,6 +41,8 @@ public class LeftPanel extends JPanel {
         deleteButton.setPreferredSize(new Dimension(90, 50));
 
         add(buttonPanel, BorderLayout.NORTH);
+        loadButton.setFont(new Font("DFKai-SB", Font.BOLD, 13));
+        deleteButton.setFont(new Font("DFKai-SB", Font.BOLD, 13));
 
 
         // Set a list
@@ -58,6 +64,9 @@ public class LeftPanel extends JPanel {
                 } else {
                     currentWordList = new ArrayList<>();
                 }
+            	if (wordListListener != null) {
+            	    wordListListener.accept(getCurrentWordList());
+            	}
             }
         });
 
@@ -89,7 +98,7 @@ public class LeftPanel extends JPanel {
         bottomPanel.add(imageLabel0, BorderLayout.NORTH);
         bottomPanel.add(imageLabel, BorderLayout.CENTER);
         bottomPanel.add(statusLabel, BorderLayout.SOUTH);
-        statusLabel.setFont(new Font("Microsoft JhengHei", Font.BOLD, 40));
+        statusLabel.setFont(new Font("DFKai-SB", Font.BOLD, 20));
 
         // Add bottom panel to left panel
         add(bottomPanel, BorderLayout.SOUTH);
