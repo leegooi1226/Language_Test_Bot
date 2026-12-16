@@ -3,6 +3,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.*;
 import panel.*;
+import model.TestSettings;
+
 
 
 // Class of frame
@@ -11,7 +13,6 @@ class mainframe extends JFrame {
 	private CenterPanel centerPanel;
 	private RightPanel rightPanel;
     private JPanel contentPane;
-
     mainframe() {
 
     // Set a frame
@@ -30,11 +31,16 @@ class mainframe extends JFrame {
         leftPanel.setWordListListener(
         	    words -> centerPanel.setWordList(words)
         	);
-
+        
+        rightPanel.setSettingsListener(settings -> {
+            centerPanel.startTest(settings);
+        });
+        centerPanel.setScoreListener(score -> {
+            rightPanel.updateScore(score);
+        });
         contentPane.add(leftPanel, BorderLayout.WEST);
         contentPane.add(centerPanel, BorderLayout.CENTER);
         contentPane.add(rightPanel, BorderLayout.EAST);
-        
     //sent word to center
         
     // Set visible

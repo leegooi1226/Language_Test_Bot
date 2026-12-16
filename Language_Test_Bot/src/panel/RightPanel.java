@@ -1,10 +1,15 @@
 package panel;
 import javax.swing.*;
+import java.util.function.Consumer;
 import javax.swing.border.Border;
-
 import java.awt.*;
+import model.TestSettings;
 
 public class RightPanel extends JPanel {
+	private int questionCount;
+	private boolean language;
+	private Consumer<TestSettings> settingsListener;
+	private JLabel countScoreLabel;
 	public RightPanel() {
 		//set a panel	
 			setLayout(new BorderLayout());
@@ -35,11 +40,11 @@ public class RightPanel extends JPanel {
 
 			scorePanel.add(scoreLabel, BorderLayout.NORTH);
 		
-			JLabel CountscoreLabel= new JLabel("0",SwingConstants.CENTER);
-			CountscoreLabel.setFont(new Font("DFKai-SB", Font.BOLD, 30));
-			scorePanel.add(CountscoreLabel, BorderLayout.CENTER);
+			countScoreLabel= new JLabel("0",SwingConstants.CENTER);
+			countScoreLabel.setFont(new Font("DFKai-SB", Font.BOLD, 30));
+			scorePanel.add(countScoreLabel, BorderLayout.CENTER);
 			
-			CountscoreLabel.setBorder(BorderFactory.createCompoundBorder(line, padding));
+			countScoreLabel.setBorder(BorderFactory.createCompoundBorder(line, padding));
 		//option bar
 			JPanel directionPanel = new JPanel();
 			directionPanel.setLayout(new BorderLayout());
@@ -51,7 +56,7 @@ public class RightPanel extends JPanel {
 			directionPanel.add(directiontTitle,BorderLayout.NORTH);
 			directiontTitle.setFont(new Font("DFKai-SB", Font.BOLD, 20));
 		//direction ComboBox
-            JToggleButton directionButton =new JToggleButton("顯示語言 -> 回答語言");
+            JToggleButton directionButton =new JToggleButton("學習語言 ->  中文  ");
             directionPanel.add(directionButton, BorderLayout.CENTER);
             directionButton.setFont(new Font("DFKai-SB", Font.BOLD, 20));
         //questionCount
@@ -74,15 +79,29 @@ public class RightPanel extends JPanel {
         //set a changer button
             directionButton.addActionListener(e -> {
                 if (directionButton.isSelected()) {
-                    directionButton.setText("顯示語言 <- 回答語言");
+                    directionButton.setText("學習語言 <-  中文  ");
                 } else {
-                    directionButton.setText("顯示語言 -> 回答語言");
+                    directionButton.setText("學習語言 ->  中文  ");
+                }
+            });
+            startButton.addActionListener(e -> {
+            	//get count
+            	String input = questionCountField.getText();
+            	questionCount = Integer.parseInt(input);
+            	language = directionButton.isSelected();
+                TestSettings settings = new TestSettings(language, questionCount);
+                if (settingsListener != null) {
+                    settingsListener.accept(settings);
                 }
             });
 
-			
-			
+	}
 
+	public void setSettingsListener(Consumer<TestSettings> listener) {
+	    this.settingsListener = listener;
 
+	}
+	public void updateScore(int score) {
+	    countScoreLabel.setText(String.valueOf(score));
 	}
 }

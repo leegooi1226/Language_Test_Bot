@@ -1,11 +1,24 @@
 package panel;
-import javax.swing.*;
-import java.util.ArrayList;
+import javax.swing.*;import java.util.function.Consumer;
 import javax.swing.border.Border;
-import model.Word;
+import java.util.ArrayList;
+import java.util.Random;
 import java.awt.*;
+import model.*;
+
 public class CenterPanel extends JPanel {
+	//CSV list
 	private ArrayList<Word> wordList = new ArrayList<>();
+	//settings
+	private int totalQuestions;
+	private boolean reverse;
+	//question vocabulary
+	private Word currentQuestion;
+	private JLabel vocTest;
+	private String correctAnswer;
+	private int correctCount=0;
+	private int currentQuestionNumber = 0;
+	private Consumer<Integer> scoreListener;
 	JPanel centerPanel = new JPanel();
 	JLabel answerSubmit= new JLabel("",SwingConstants.CENTER);
 	JLabel answerNotice= new JLabel("",SwingConstants.CENTER);
@@ -16,13 +29,33 @@ public class CenterPanel extends JPanel {
     	String answer=answerField.getText();
     	answer=answer.trim();
     	answerField.setText("");
+    	if(currentQuestionNumber<totalQuestions) {
     	if(answer.isEmpty()) {
     		answerSubmit.setText("未輸入答案");
     		answerField.requestFocusInWindow();
-    	}else {
+    	}
+    	else {
     	answerSubmit.setText("送出答案: "+answer);
-    	answerField.requestFocusInWindow();
+    	if (answer.equals(correctAnswer)) {
+    	    answerNotice.setText("答對了！");
+    		correctCount++;
+        	currentQuestionNumber++;
+        	if (scoreListener != null) {
+        	    scoreListener.accept(correctCount);
+        	}
 
+    		}
+    	else {
+    	    answerNotice.setText("答錯了！"+"答案是: "+correctAnswer);
+        	currentQuestionNumber++;
+
+    	}
+    	answerField.requestFocusInWindow();
+    	if(currentQuestionNumber<totalQuestions) {
+    	generateQuestion();}else {
+    	vocTest.setText("作答完畢");
+    	}
+    	}
     }
 };
 		public void setWordList(ArrayList<Word> wordList) {
@@ -42,7 +75,7 @@ public class CenterPanel extends JPanel {
         Border padding = BorderFactory.createEmptyBorder(10, 10, 10, 10);
         
 	//create a JLabel
-		JLabel vocTest= new JLabel("等待單字",SwingConstants.CENTER);
+		vocTest= new JLabel("等待單字",SwingConstants.CENTER);
 		vocTest.setFont(new Font("DFKai-SB", Font.BOLD, 100));
 		add(vocTest, BorderLayout.NORTH);
 		vocTest.setPreferredSize(new Dimension(900, 300));
@@ -68,7 +101,7 @@ public class CenterPanel extends JPanel {
         answerField.setBorder(BorderFactory.createCompoundBorder(line, padding));
   //create a output
         centerPanel.add(answerSubmit, BorderLayout.SOUTH);
-        answerSubmit.setFont(new Font("Microsoft JhengHei", Font.BOLD, 30));
+        answerSubmit.setFont(new Font("DFKai-SB", Font.BOLD, 30));
         answerSubmit.setPreferredSize(new Dimension(900, 50));
         
   //create a submit button
@@ -86,5 +119,42 @@ public class CenterPanel extends JPanel {
         	submitAnswer();
         });
         
+	}
+	//get setting to know game setting
+	public void startTest(TestSettings settings) {
+		if (wordList.isEmpty()) {
+			answerNotice.setText("請先載入單字");
+		    return;
+		}
+		totalQuestions=settings.getQuestionCount();
+		reverse=settings.isReverse();
+		correctCount = 0;
+		if (scoreListener != null) {
+		    scoreListener.accept(correctCount);
+		}
+		currentQuestionNumber = 0;
+		answerNotice.setText("");
+		answerSubmit.setText("");
+		answerField.setText("");
+		generateQuestion();
+		
+	}
+	private void generateQuestion() {
+		Random random = new Random();
+		int index = random.nextInt(wordList.size());
+		currentQuestion = wordList.get(index);
+		if (reverse) {
+			vocTest.setText(currentQuestion.getChinese());
+			correctAnswer=currentQuestion.getWord();
+		} else {
+			vocTest.setText(currentQuestion.getWord());
+			correctAnswer=currentQuestion.getChinese();
+		}
+	}
+	public  int getScore() {
+		return correctCount;
+	}
+	public void setScoreListener(Consumer<Integer> listener) {
+	    this.scoreListener = listener;
 	}
 }
